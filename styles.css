@@ -1,0 +1,426 @@
+/* 马卡龙色系变量 */
+:root {
+    --macaron-pink: #FFB7B2;
+    --macaron-orange: #FFDAC1;
+    --macaron-yellow: #FDFD96;
+    --macaron-green: #E2F0CB;
+    --macaron-blue: #B5EAD7;
+    --macaron-purple: #C7CEEA;
+    --macaron-light-pink: #FFC9DE;
+    --macaron-light-blue: #E0F7FA;
+    --macaron-light-green: #F1F8E9;
+    --text-color: #555555;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --border-radius: 16px;
+}
+
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+    background: linear-gradient(135deg, var(--macaron-light-blue), var(--macaron-light-green));
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px;
+    background-color: var(--macaron-yellow);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.title {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* 卡片样式 */
+.card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 3px solid var(--macaron-pink);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 输入区域样式 */
+.input-section .card {
+    background-color: var(--macaron-light-pink);
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.input-field {
+    padding: 15px;
+    font-size: 1.2rem;
+    border: 3px solid var(--macaron-purple);
+    border-radius: var(--border-radius);
+    width: 100%;
+    max-width: 400px;
+    background-color: white;
+    color: var(--text-color);
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    border-color: var(--macaron-blue);
+    box-shadow: 0 0 10px rgba(181, 234, 215, 0.5);
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.btn-primary {
+    background-color: var(--macaron-green);
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #D4E8C1;
+    transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background-color: var(--macaron-purple);
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.btn-secondary:hover {
+    background-color: #B7C7E0;
+    transform: translateY(-2px);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 示例按钮样式 */
+.examples {
+    text-align: center;
+}
+
+.examples-title {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.example-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.example-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: 2px solid var(--macaron-blue);
+    border-radius: 20px;
+    background-color: white;
+    color: var(--text-color);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.example-btn:hover {
+    background-color: var(--macaron-blue);
+    transform: translateY(-2px);
+}
+
+/* 动画区域样式 */
+.animation-card {
+    background-color: var(--macaron-light-blue);
+}
+
+.animation-area {
+    min-height: 400px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    border: 3px solid var(--macaron-green);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-message {
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+.welcome-message p {
+    margin-bottom: 20px;
+}
+
+.emoji-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.emoji-item {
+    font-size: 3rem;
+    animation: bounce 1s infinite alternate;
+}
+
+.emoji-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.emoji-item:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.emoji-item:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.emoji-item:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+.emoji-item:nth-child(6) {
+    animation-delay: 1s;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-15px);
+    }
+}
+
+/* 动画控制按钮 */
+.animation-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* 说明区域样式 */
+.explanation-card {
+    background-color: var(--macaron-light-green);
+}
+
+.explanation-area {
+    background-color: white;
+    border-radius: var(--border-radius);
+    border: 3px solid var(--macaron-yellow);
+    padding: 20px;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.explanation-area p {
+    margin-bottom: 15px;
+}
+
+.explanation-area h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+/* 动画演示相关样式 */
+.calculation-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.problem-display {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--text-color);
+    text-align: center;
+}
+
+.problem-number {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 0 10px;
+    background-color: var(--macaron-pink);
+    border-radius: 50%;
+    min-width: 60px;
+    text-align: center;
+}
+
+.problem-operator {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.emoji-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.emoji-item-anim {
+    font-size: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: appear 0.5s forwards;
+}
+
+@keyframes appear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 15px;
+}
+
+.group-label {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.calculation-step {
+    margin: 15px 0;
+    padding: 15px;
+    background-color: var(--macaron-yellow);
+    border-radius: var(--border-radius);
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: var(--shadow);
+}
+
+.step-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.step-content {
+    font-size: 1.3rem;
+}
+
+.highlight {
+    color: #FF6B6B;
+    font-weight: bold;
+}
+
+.result-display {
+    font-size: 3rem;
+    margin-top: 30px;
+    padding: 20px 40px;
+    background-color: var(--macaron-green);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    color: var(--text-color);
+    text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .input-field {
+        max-width: 100%;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .animation-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .problem-display {
+        font-size: 1.8rem;
+    }
+    
+    .emoji-item-anim {
+        font-size: 2rem;
+    }
+}
