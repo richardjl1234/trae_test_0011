@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小朋友的数学乐园</title>
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css" />
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌟 小朋友的数学乐园 🌟</h1>
+            <p class="subtitle">让我们一起用有趣的方式学习数学吧！</p>
+        </header>
+
+        <div class="input-section">
+            <div class="card">
+                <h2 class="card-title">📝 输入数学题</h2>
+                <div class="input-group">
+                    <input type="text" id="problem-input" placeholder="例如：5 + 3 = ? 或 12 - 5 = ?" class="input-field">
+                    <button id="solve-btn" class="btn btn-primary">开始演示 🎬</button>
+                </div>
+                <div class="examples">
+                    <p class="examples-title">试试这些例子：</p>
+                    <div class="example-buttons">
+                        <button class="example-btn" data-problem="5 + 3 = ?">5 + 3</button>
+                        <button class="example-btn" data-problem="12 - 5 = ?">12 - 5</button>
+                        <button class="example-btn" data-problem="7 + 6 = ?">7 + 6</button>
+                        <button class="example-btn" data-problem="15 - 7 = ?">15 - 7</button>
+                        <button class="example-btn" data-problem="9 + 8 = ?">9 + 8</button>
+                        <button class="example-btn" data-problem="20 - 11 = ?">20 - 11</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="animation-section">
+            <div class="card animation-card">
+                <h2 class="card-title">🎬 计算过程演示</h2>
+                <div id="animation-area" class="animation-area">
+                    <div class="welcome-message">
+                        <p>👋 欢迎来到数学乐园！</p>
+                        <p>输入一个加减法题目，让我们一起看看计算过程吧！</p>
+                        <div class="emoji-display">
+                            <span class="emoji-item">🍎</span>
+                            <span class="emoji-item">🍊</span>
+                            <span class="emoji-item">🍋</span>
+                            <span class="emoji-item">🍇</span>
+                            <span class="emoji-item">🍓</span>
+                            <span class="emoji-item">🍑</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="animation-controls">
+                    <button id="replay-btn" class="btn btn-secondary" disabled>重播动画 🔄</button>
+                    <button id="speed-up-btn" class="btn btn-secondary">加速 ⏩</button>
+                    <button id="slow-down-btn" class="btn btn-secondary">减速 ⏪</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="explanation-section">
+            <div class="card explanation-card">
+                <h2 class="card-title">📖 计算方法说明</h2>
+                <div id="explanation-area" class="explanation-area">
+                    <p>这里将显示计算方法的详细说明，包括凑十法、破十法等儿童常用的计算方法。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <py-script src="math_logic.py"></py-script>
+    <script src="app.js"></script>
+</body>
+</html>
