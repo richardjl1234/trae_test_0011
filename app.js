@@ -184,7 +184,9 @@ function generateAdditionStepsJS(num1, num2) {
     };
 
     // 决定使用哪种方法
-    if (num1 <= 10 || num2 <= 10) {
+    // 直接计数法：当两个数都比较小时使用（都 <= 10 且总和 <= 15）
+    // 凑十法：其他情况都使用凑十法，特别是当其中一个数 > 10 时
+    if (num1 <= 10 && num2 <= 10 && (num1 + num2) <= 15) {
         // 直接计数法
         result.method = '直接计数法';
         result.steps = [
