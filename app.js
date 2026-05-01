@@ -1,6 +1,6 @@
 // 全局变量
 let currentProblem = null;
-let animationSpeed = 1000; // 毫秒
+let animationSpeed = 2000; // 毫秒 - 增加基础速度，让孩子有更多时间理解
 let isAnimationPlaying = false;
 let animationTimeoutIds = [];
 
@@ -60,15 +60,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 加速按钮
     speedUpBtn.addEventListener('click', function() {
-        if (animationSpeed > 200) {
-            animationSpeed -= 200;
+        if (animationSpeed > 500) {
+            animationSpeed -= 300;
         }
     });
 
     // 减速按钮
     slowDownBtn.addEventListener('click', function() {
-        if (animationSpeed < 3000) {
-            animationSpeed += 200;
+        if (animationSpeed < 5000) {
+            animationSpeed += 300;
         }
     });
 });
@@ -579,7 +579,7 @@ function animateShowNumbers(display, step, emoji, result) {
     
     display.appendChild(emojiContainer);
     
-    return Math.max(step.num1, step.num2) * 100 + 500;
+    return Math.max(step.num1, step.num2) * 200 + 1000; // 增加显示时间
 }
 
 // 动画：一起计数（加法）
@@ -633,7 +633,7 @@ function animateCountTogether(display, step, emoji, result) {
     countDisplay.textContent = '1';
     display.appendChild(countDisplay);
     
-    // 执行计数动画
+    // 执行计数动画 - 减慢速度
     let count = 1;
     const countInterval = setInterval(() => {
         count++;
@@ -643,9 +643,9 @@ function animateCountTogether(display, step, emoji, result) {
             clearInterval(countInterval);
             countDisplay.innerHTML = `<span class="highlight">${count}</span> 个！`;
         }
-    }, 300);
+    }, 800); // 从300ms增加到800ms，让孩子有更多时间
     
-    return step.total * 300 + 500;
+    return step.total * 800 + 1000; // 增加显示时间
 }
 
 // 动画：解释凑十法
@@ -673,46 +673,84 @@ function animateExplainMake10(display, step, result) {
     `;
     display.appendChild(stepDiv);
     
-    // 可视化凑十法
+    // 可视化凑十法 - 更详细的解释
     const make10Container = document.createElement('div');
     make10Container.style.display = 'flex';
     make10Container.style.flexDirection = 'column';
     make10Container.style.alignItems = 'center';
     make10Container.style.marginTop = '20px';
+    make10Container.style.gap = '30px';
     
-    const make10Row = document.createElement('div');
-    make10Row.style.display = 'flex';
-    make10Row.style.alignItems = 'center';
-    make10Row.style.gap = '20px';
+    // 第一行：显示两个数
+    const numbersRow = document.createElement('div');
+    numbersRow.style.display = 'flex';
+    numbersRow.style.alignItems = 'center';
+    numbersRow.style.gap = '40px';
     
     // 显示要凑十的数
     const make10NumDiv = document.createElement('div');
     make10NumDiv.style.textAlign = 'center';
+    make10NumDiv.style.padding = '20px';
+    make10NumDiv.style.backgroundColor = 'var(--macaron-pink)';
+    make10NumDiv.style.borderRadius = '20px';
+    make10NumDiv.style.boxShadow = 'var(--shadow)';
     make10NumDiv.innerHTML = `
-        <div style="font-size: 3rem; color: var(--macaron-pink);">${step.make10Num}</div>
-        <div style="font-size: 1rem;">需要凑成整十</div>
+        <div style="font-size: 3rem; color: var(--text-color);">${step.make10Num}</div>
+        <div style="font-size: 1.1rem; margin-top: 10px;">我们要凑成整十</div>
     `;
-    make10Row.appendChild(make10NumDiv);
+    numbersRow.appendChild(make10NumDiv);
     
-    // 箭头
-    const arrow = document.createElement('div');
-    arrow.style.fontSize = '2rem';
-    arrow.textContent = '→';
-    make10Row.appendChild(arrow);
+    // 加号
+    const plus = document.createElement('div');
+    plus.style.fontSize = '2.5rem';
+    plus.style.fontWeight = 'bold';
+    plus.textContent = '+';
+    numbersRow.appendChild(plus);
     
-    // 显示需要的数量
-    const needDiv = document.createElement('div');
-    needDiv.style.textAlign = 'center';
-    needDiv.innerHTML = `
-        <div style="font-size: 3rem; color: var(--macaron-green);">需要 ${step.needToMake10}</div>
-        <div style="font-size: 1rem;">才能变成 ${step.make10Num + step.needToMake10}</div>
+    // 显示另一个数
+    const otherNum = (result.num1 === step.make10Num) ? result.num2 : result.num1;
+    const otherNumDiv = document.createElement('div');
+    otherNumDiv.style.textAlign = 'center';
+    otherNumDiv.style.padding = '20px';
+    otherNumDiv.style.backgroundColor = 'var(--macaron-blue)';
+    otherNumDiv.style.borderRadius = '20px';
+    otherNumDiv.style.boxShadow = 'var(--shadow)';
+    otherNumDiv.innerHTML = `
+        <div style="font-size: 3rem; color: var(--text-color);">${otherNum}</div>
+        <div style="font-size: 1.1rem; margin-top: 10px;">另一个数</div>
     `;
-    make10Row.appendChild(needDiv);
+    numbersRow.appendChild(otherNumDiv);
     
-    make10Container.appendChild(make10Row);
+    make10Container.appendChild(numbersRow);
+    
+    // 第二行：解释凑十过程
+    const explanationRow = document.createElement('div');
+    explanationRow.style.display = 'flex';
+    explanationRow.style.flexDirection = 'column';
+    explanationRow.style.alignItems = 'center';
+    explanationRow.style.gap = '15px';
+    explanationRow.style.marginTop = '10px';
+    
+    // 计算需要多少来凑十
+    const onesDigit = step.make10Num % 10;
+    const needToMake10 = step.needToMake10;
+    const target10 = step.make10Num + needToMake10;
+    
+    const explanationText = document.createElement('div');
+    explanationText.style.fontSize = '1.2rem';
+    explanationText.style.textAlign = 'center';
+    explanationText.style.lineHeight = '1.8';
+    explanationText.innerHTML = `
+        <p><span class="highlight">${step.make10Num}</span> 的个位是 <span class="highlight">${onesDigit}</span></p>
+        <p>要凑成整十，需要 <span class="highlight">${needToMake10}</span> 个</p>
+        <p>这样 <span class="highlight">${step.make10Num}</span> + <span class="highlight">${needToMake10}</span> = <span class="highlight">${target10}</span>（整十数）</p>
+    `;
+    explanationRow.appendChild(explanationText);
+    
+    make10Container.appendChild(explanationRow);
     display.appendChild(make10Container);
     
-    return 1000;
+    return 2000; // 增加显示时间
 }
 
 // 动画：显示凑十过程
@@ -735,97 +773,258 @@ function animateShowMake10(display, step, emoji, result) {
     const stepDiv = document.createElement('div');
     stepDiv.className = 'calculation-step';
     stepDiv.innerHTML = `
-        <div class="step-title">第三步</div>
+        <div class="step-title">第三步：凑十过程</div>
         <div class="step-content">${step.description}</div>
     `;
     display.appendChild(stepDiv);
     
-    // 可视化凑十过程
+    // 可视化凑十过程 - 更详细的展示
     const processContainer = document.createElement('div');
     processContainer.style.display = 'flex';
     processContainer.style.flexDirection = 'column';
     processContainer.style.alignItems = 'center';
     processContainer.style.marginTop = '20px';
-    processContainer.style.gap = '20px';
+    processContainer.style.gap = '30px';
     
-    // 显示新的计算式
+    // 第一部分：显示原始的两个数和转移过程
+    const transferSection = document.createElement('div');
+    transferSection.style.display = 'flex';
+    transferSection.style.flexDirection = 'column';
+    transferSection.style.alignItems = 'center';
+    transferSection.style.gap = '20px';
+    transferSection.style.width = '100%';
+    
+    // 显示转移说明
+    const transferExplanation = document.createElement('div');
+    transferExplanation.style.fontSize = '1.2rem';
+    transferExplanation.style.textAlign = 'center';
+    transferExplanation.style.lineHeight = '1.8';
+    transferExplanation.style.marginBottom = '10px';
+    
+    // 确定哪个数是被拿取的
+    const make10Num = step.make10Num;
+    const needToMake10 = step.needToMake10;
+    const made10 = step.made10;
+    const remaining = step.remaining;
+    
+    // 确定原始的两个数
+    let takeFromNum, originalOtherNum;
+    if (result.num1 === make10Num) {
+        takeFromNum = result.num2;
+        originalOtherNum = result.num1;
+    } else {
+        takeFromNum = result.num1;
+        originalOtherNum = result.num2;
+    }
+    
+    transferExplanation.innerHTML = `
+        <p>从 <span class="highlight">${takeFromNum}</span> 中拿出 <span class="highlight">${needToMake10}</span> 个</p>
+        <p>给 <span class="highlight">${make10Num}</span>，让它变成 <span class="highlight">${made10}</span>（整十数）</p>
+        <p>这样 <span class="highlight">${takeFromNum}</span> 还剩下 <span class="highlight">${remaining}</span> 个</p>
+    `;
+    transferSection.appendChild(transferExplanation);
+    
+    // 可视化转移过程
+    const visualTransfer = document.createElement('div');
+    visualTransfer.style.display = 'flex';
+    visualTransfer.style.justifyContent = 'center';
+    visualTransfer.style.alignItems = 'center';
+    visualTransfer.style.gap = '20px';
+    visualTransfer.style.flexWrap = 'wrap';
+    visualTransfer.style.marginTop = '10px';
+    
+    // 第一个数（要凑十的数）
+    const groupMake10 = document.createElement('div');
+    groupMake10.className = 'emoji-group';
+    groupMake10.style.textAlign = 'center';
+    
+    const labelMake10 = document.createElement('div');
+    labelMake10.className = 'group-label';
+    labelMake10.style.marginBottom = '10px';
+    labelMake10.innerHTML = `<span class="highlight">${make10Num}</span> 个（要凑十）`;
+    groupMake10.appendChild(labelMake10);
+    
+    const rowMake10 = document.createElement('div');
+    rowMake10.className = 'emoji-row';
+    rowMake10.style.justifyContent = 'center';
+    rowMake10.style.flexWrap = 'wrap';
+    
+    // 显示原始的make10Num个emoji
+    for (let i = 0; i < make10Num; i++) {
+        const emojiSpan = document.createElement('span');
+        emojiSpan.className = 'emoji-item-anim';
+        emojiSpan.textContent = emoji;
+        emojiSpan.style.animationDelay = `${i * 0.1}s`;
+        rowMake10.appendChild(emojiSpan);
+    }
+    
+    groupMake10.appendChild(rowMake10);
+    visualTransfer.appendChild(groupMake10);
+    
+    // 箭头和转移说明
+    const arrowContainer = document.createElement('div');
+    arrowContainer.style.display = 'flex';
+    arrowContainer.style.flexDirection = 'column';
+    arrowContainer.style.alignItems = 'center';
+    arrowContainer.style.gap = '10px';
+    
+    const arrow1 = document.createElement('div');
+    arrow1.style.fontSize = '2rem';
+    arrow1.textContent = `← +${needToMake10} ←`;
+    
+    const transferLabel = document.createElement('div');
+    transferLabel.style.fontSize = '1rem';
+    transferLabel.style.color = 'var(--macaron-pink)';
+    transferLabel.style.fontWeight = 'bold';
+    transferLabel.textContent = `转移 ${needToMake10} 个`;
+    
+    arrowContainer.appendChild(arrow1);
+    arrowContainer.appendChild(transferLabel);
+    visualTransfer.appendChild(arrowContainer);
+    
+    // 第二个数（被拿取的数）
+    const groupTakeFrom = document.createElement('div');
+    groupTakeFrom.className = 'emoji-group';
+    groupTakeFrom.style.textAlign = 'center';
+    
+    const labelTakeFrom = document.createElement('div');
+    labelTakeFrom.className = 'group-label';
+    labelTakeFrom.style.marginBottom = '10px';
+    labelTakeFrom.innerHTML = `<span class="highlight">${takeFromNum}</span> 个（被拿取）`;
+    groupTakeFrom.appendChild(labelTakeFrom);
+    
+    const rowTakeFrom = document.createElement('div');
+    rowTakeFrom.className = 'emoji-row';
+    rowTakeFrom.style.justifyContent = 'center';
+    rowTakeFrom.style.flexWrap = 'wrap';
+    
+    // 显示原始的takeFromNum个emoji
+    for (let i = 0; i < takeFromNum; i++) {
+        const emojiSpan = document.createElement('span');
+        emojiSpan.className = 'emoji-item-anim';
+        emojiSpan.textContent = emoji;
+        emojiSpan.style.animationDelay = `${(make10Num + i) * 0.1}s`;
+        
+        // 标记将要被拿走的emoji
+        if (i >= remaining) {
+            emojiSpan.style.color = 'var(--macaron-pink)';
+            emojiSpan.style.fontWeight = 'bold';
+            emojiSpan.style.border = '2px dashed var(--macaron-pink)';
+            emojiSpan.style.borderRadius = '50%';
+            emojiSpan.style.padding = '5px';
+        }
+        
+        rowTakeFrom.appendChild(emojiSpan);
+    }
+    
+    groupTakeFrom.appendChild(rowTakeFrom);
+    visualTransfer.appendChild(groupTakeFrom);
+    
+    transferSection.appendChild(visualTransfer);
+    processContainer.appendChild(transferSection);
+    
+    // 第二部分：显示新的计算式
+    const newEquationSection = document.createElement('div');
+    newEquationSection.style.display = 'flex';
+    newEquationSection.style.flexDirection = 'column';
+    newEquationSection.style.alignItems = 'center';
+    newEquationSection.style.gap = '15px';
+    newEquationSection.style.marginTop = '20px';
+    
+    const newEquationLabel = document.createElement('div');
+    newEquationLabel.style.fontSize = '1.2rem';
+    newEquationLabel.style.fontWeight = 'bold';
+    newEquationLabel.textContent = '现在变成了：';
+    newEquationSection.appendChild(newEquationLabel);
+    
     const newEquation = document.createElement('div');
-    newEquation.style.fontSize = '2rem';
+    newEquation.style.fontSize = '2.5rem';
     newEquation.style.textAlign = 'center';
     newEquation.innerHTML = `
-        <span style="color: var(--macaron-green);">${step.made10}</span>
-        <span>+</span>
-        <span style="color: var(--macaron-purple);">${step.remaining}</span>
-        <span>=</span>
+        <span style="color: var(--macaron-green); background-color: var(--macaron-light-green); padding: 10px 20px; border-radius: 15px;">${made10}</span>
+        <span style="margin: 0 15px;">+</span>
+        <span style="color: var(--macaron-purple); background-color: var(--macaron-light-pink); padding: 10px 20px; border-radius: 15px;">${remaining}</span>
+        <span style="margin: 0 15px;">=</span>
         <span style="color: var(--macaron-pink);">?</span>
     `;
-    processContainer.appendChild(newEquation);
+    newEquationSection.appendChild(newEquation);
     
     // 显示emoji分组
     const emojiContainer = document.createElement('div');
     emojiContainer.style.display = 'flex';
     emojiContainer.style.justifyContent = 'center';
-    emojiContainer.style.gap = '30px';
-    emojiContainer.style.marginTop = '10px';
+    emojiContainer.style.alignItems = 'center';
+    emojiContainer.style.gap = '20px';
+    emojiContainer.style.marginTop = '15px';
+    emojiContainer.style.flexWrap = 'wrap';
     
     // 整十组
     const group10 = document.createElement('div');
     group10.className = 'emoji-group';
+    group10.style.textAlign = 'center';
+    
+    const label10 = document.createElement('div');
+    label10.className = 'group-label';
+    label10.style.marginBottom = '10px';
+    label10.innerHTML = `<span class="highlight">${made10}</span> 个（整十数）`;
+    group10.appendChild(label10);
+    
     const row10 = document.createElement('div');
     row10.className = 'emoji-row';
+    row10.style.justifyContent = 'center';
+    row10.style.flexWrap = 'wrap';
     
-    for (let i = 0; i < step.made10; i++) {
+    for (let i = 0; i < made10; i++) {
         const emojiSpan = document.createElement('span');
         emojiSpan.className = 'emoji-item-anim';
         emojiSpan.textContent = emoji;
-        emojiSpan.style.animationDelay = `${i * 0.05}s`;
+        emojiSpan.style.animationDelay = `${(make10Num + takeFromNum + i) * 0.05}s`;
         row10.appendChild(emojiSpan);
     }
     
     group10.appendChild(row10);
-    
-    const label10 = document.createElement('div');
-    label10.className = 'group-label';
-    label10.innerHTML = `<span class="highlight">${step.made10}</span> 个（整十数）`;
-    group10.appendChild(label10);
-    
     emojiContainer.appendChild(group10);
     
     // 加号
     const plus = document.createElement('div');
     plus.style.fontSize = '2rem';
     plus.style.fontWeight = 'bold';
-    plus.style.alignSelf = 'center';
     plus.textContent = '+';
     emojiContainer.appendChild(plus);
     
     // 剩余组
     const groupRem = document.createElement('div');
     groupRem.className = 'emoji-group';
+    groupRem.style.textAlign = 'center';
+    
+    const labelRem = document.createElement('div');
+    labelRem.className = 'group-label';
+    labelRem.style.marginBottom = '10px';
+    labelRem.innerHTML = `<span class="highlight">${remaining}</span> 个（剩余）`;
+    groupRem.appendChild(labelRem);
+    
     const rowRem = document.createElement('div');
     rowRem.className = 'emoji-row';
+    rowRem.style.justifyContent = 'center';
+    rowRem.style.flexWrap = 'wrap';
     
-    for (let i = 0; i < step.remaining; i++) {
+    for (let i = 0; i < remaining; i++) {
         const emojiSpan = document.createElement('span');
         emojiSpan.className = 'emoji-item-anim';
         emojiSpan.textContent = emoji;
-        emojiSpan.style.animationDelay = `${(step.made10 + i) * 0.05}s`;
+        emojiSpan.style.animationDelay = `${(make10Num + takeFromNum + made10 + i) * 0.05}s`;
         rowRem.appendChild(emojiSpan);
     }
     
     groupRem.appendChild(rowRem);
-    
-    const labelRem = document.createElement('div');
-    labelRem.className = 'group-label';
-    labelRem.innerHTML = `<span class="highlight">${step.remaining}</span> 个（剩余）`;
-    groupRem.appendChild(labelRem);
-    
     emojiContainer.appendChild(groupRem);
     
-    processContainer.appendChild(emojiContainer);
+    newEquationSection.appendChild(emojiContainer);
+    processContainer.appendChild(newEquationSection);
+    
     display.appendChild(processContainer);
     
-    return Math.max(step.made10, step.remaining) * 50 + 500;
+    return 3000; // 增加显示时间
 }
 
 // 动画：倒数（减法）
@@ -881,7 +1080,7 @@ function animateCountBack(display, step, emoji, result) {
     countDisplay.textContent = step.start;
     display.appendChild(countDisplay);
     
-    // 执行倒数动画
+    // 执行倒数动画 - 减慢速度
     let count = step.start;
     let removed = 0;
     
@@ -901,11 +1100,11 @@ function animateCountBack(display, step, emoji, result) {
         if (emojiToHide) {
             emojiToHide.style.opacity = '0.3';
             emojiToHide.style.transform = 'scale(0.5)';
-            emojiToHide.style.transition = 'all 0.3s ease';
+            emojiToHide.style.transition = 'all 0.5s ease'; // 减慢过渡效果
         }
-    }, 500);
+    }, 1000); // 从500ms增加到1000ms，让孩子有更多时间
     
-    return step.count * 500 + 500;
+    return step.count * 1000 + 1500; // 增加显示时间
 }
 
 // 动画：破十法 - 拆分
@@ -1041,7 +1240,7 @@ function animateBreak10(display, step, emoji, result) {
     
     display.appendChild(emojiContainer);
     
-    return Math.max(step.tensPart, step.onesPart) * 50 + 500;
+    return Math.max(step.tensPart, step.onesPart) * 150 + 1500; // 增加显示时间
 }
 
 // 动画：破十法 - 从十中减
@@ -1110,7 +1309,7 @@ function animateSubtractFrom10(display, step, result) {
     calcContainer.appendChild(visualContainer);
     display.appendChild(calcContainer);
     
-    return 1000;
+    return 2000; // 增加显示时间
 }
 
 // 动画：破十法 - 加回
@@ -1159,7 +1358,7 @@ function animateAddBack(display, step, result) {
     
     display.appendChild(calcContainer);
     
-    return 1000;
+    return 2000; // 增加显示时间
 }
 
 // 动画：显示结果
@@ -1201,7 +1400,7 @@ function animateShowResult(display, step, result) {
     celebration.textContent = '🎊🎉🎊';
     display.appendChild(celebration);
     
-    return 1000;
+    return 2500; // 增加显示时间，让孩子有足够时间庆祝
 }
 
 // 停止所有动画
